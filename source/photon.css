@@ -107,3 +107,48 @@ header,#hero{background:linear-gradient(130deg,#0c1729fa,#08121ff2);border:1px s
 @media(max-width:1090px){#ph .phnav button{padding-inline:7px}#ph .phnav button svg:has(+span:not(:empty)){display:none}#ph .phnav #phZone{max-width:165px}#ph .phnav button:not(#phStudio):not(#phShow){padding:7px}#ph .phnav button{font-size:13px}}
 @media(max-width:921px){#ph .phnav #phSound,#ph .phnav #phFull,#ph .phnav .brand>svg{display:none}#ph .phnav #phZone{max-width:128px}#ph.racing #phScore{gap:9px}#ph.racing #phScore div{min-width:56px}}
 @media(max-width:760px){#ph.racing #phPrompt{display:block;font-size:12px}#ph.racing #phScore{flex-wrap:wrap;justify-content:center;border:0;padding:0}#ph #phRace{font-size:11px}}
+
+/* Photon Airlink responsive adjustments across phones, tablets, and landscape */
+@media(max-width:760px){
+  #ph .phnav{top:calc(6px + env(safe-area-inset-top,0px));left:8px;right:8px;padding:6px 8px;gap:5px;border-radius:14px;flex-wrap:wrap;justify-content:space-between}
+  #ph .brand{margin:0;gap:5px;flex:0 0 auto}
+  #ph .brand strong{font-size:18px}
+  #ph .brand small{font-size:7.5px;letter-spacing:2.4px}
+  #ph .location{flex:1 1 120px;min-width:0;padding-left:8px;border-left:1px solid #9ec6ee33}
+  #ph #phZone{width:100%;max-width:100%;min-width:0;padding:5px 2px;font-size:12px;text-overflow:ellipsis;overflow:hidden}
+  #ph .gap{display:none}
+  #ph .phnav button{padding:5px 8px;min-height:32px;font-size:11.5px;border-radius:9px}
+  #ph #phRace{font-size:11px;padding:5px 8px}
+  #ph #phShow,#ph #phStudio,#ph #phInfo,#ph #phExit{flex:0 0 auto}
+  #phFeed{top:calc(96px + env(safe-area-inset-top,0px));left:8px;right:8px;transform:none;width:auto;max-width:none;margin:0;padding:6px 10px;font-size:11px;line-height:1.25;white-space:normal;border-radius:12px;z-index:4}
+  #phSide{right:8px;top:41%;transform:translateY(-50%);padding:3px;gap:3px;border-radius:12px;z-index:3}
+  #phSide button{min-width:35px;min-height:35px;padding:6px}
+  #phSide svg.ico{width:18px;height:18px}
+  #ph:has(#phInspector:not([hidden])) #phSide,#ph:has(#phAir:not([hidden])) #phSide{left:8px;right:auto;top:37%}
+  #phBottom{left:8px;right:8px;transform:none;width:auto;max-width:none;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:5}
+  #ph .dock{width:100%;flex-direction:column;align-items:stretch;gap:6px;padding:8px;border-radius:14px}
+  #phStatus{width:100%;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+  #phStatus small{font-size:9px;letter-spacing:.7px}
+  #phStatus strong{font-size:13.5px;line-height:1.2}
+  #phActions{width:100%;display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;justify-content:space-between;gap:4px;border:0;padding:0}
+  #phActions button{flex:1 0 auto;min-width:0;height:36px;padding:0 8px;font-size:11px;border-radius:9px;white-space:nowrap}
+  #phActions #phTools{flex:0 0 36px;padding:0}
+  #phAdvanced{width:100%;justify-content:space-between;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 auto 6px;padding:5px;border-radius:12px}
+  #phAdvanced button{flex:1 0 auto;font-size:11px;padding:5px 7px;min-height:32px}
+  #phAir,#phInspector{top:auto;bottom:calc(108px + env(safe-area-inset-bottom,0px));left:8px;right:8px;width:auto;max-width:none;max-height:38dvh;padding:11px 12px;border-radius:14px;overflow-y:auto;z-index:4}
+  #phAir p{font-size:11.5px;line-height:1.35;margin-top:6px}
+  #phAir label,#phInspector label{margin:8px 0;font-size:12.5px}
+  #ph dialog{width:calc(100vw - 16px);max-width:none;max-height:86dvh;padding:14px;border-radius:14px}
+}
+@media(max-width:420px){
+  #phActions button{padding:0 6px;font-size:10.5px;height:34px}
+  #phActions #phTools{flex:0 0 32px}
+  #ph .phnav button{padding:5px 6px;font-size:11px}
+}
+@media(max-height:560px) and (max-width:960px){
+  #ph .phnav{top:4px;padding:4px 8px}
+  #phFeed{top:56px;font-size:10.5px;padding:4px 10px}
+  #phBottom{bottom:6px}
+  #ph .dock{padding:6px 8px;gap:4px}
+  #phAir,#phInspector{top:58px;bottom:auto;left:auto;right:8px;width:min(270px,46vw);max-height:calc(100dvh - 140px)}
+}
