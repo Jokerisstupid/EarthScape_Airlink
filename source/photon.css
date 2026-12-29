@@ -114,20 +114,32 @@ header,#hero{background:linear-gradient(130deg,#0c1729fa,#08121ff2);border:1px s
   body.dispatch #status{font-size:8px;line-height:1.2;padding:3px 8px calc(3px + env(safe-area-inset-bottom,0px));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:6;justify-content:center}
   body.dispatch #status #credit{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;display:block}
 
-  /* Clean 2-row app bar: Row 1 = brand + area + info; Row 2 = 3 equal action pills */
-  #ph .phnav{top:calc(6px + env(safe-area-inset-top,0px));left:8px;right:8px;padding:6px;gap:5px;border-radius:13px;display:flex;flex-wrap:wrap;align-items:center}
-  #ph .brand{order:1;margin:0;gap:4px;flex:0 0 auto}
-  #ph .brand strong{font-size:16px;letter-spacing:-0.6px}
-  #ph .brand small{font-size:7px;letter-spacing:2px;margin-top:1px}
-  #ph .location{order:2;flex:1 1 110px;min-width:0;padding-left:6px;border-left:1px solid #9ec6ee33}
-  #ph #phZone{width:100%;max-width:100%;min-width:0;padding:4px 2px;font-size:11.5px;min-height:28px;text-overflow:ellipsis;overflow:hidden}
-  #ph #phInfo{order:3;flex:0 0 30px;min-height:28px;padding:3px;border-radius:8px}
-  #ph #phExit{display:none}
+  /* Bulletproof 12-column CSS Grid top bar — ZERO overlap possible!
+     Row 1: brand (3) | area selector (6) | info (1) | Atlas exit (2) = 12
+     Row 2: Pilot challenge (4) | Showtime (4) | Create (4) = 12 */
+  #ph .phnav{top:calc(6px + env(safe-area-inset-top,0px));left:8px;right:8px;padding:6px;gap:5px;border-radius:13px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:center}
+  #ph .brand{grid-column:1 / 4;grid-row:1;margin:0;gap:3px;min-width:0;overflow:hidden}
+  #ph .brand strong{font-size:15px;letter-spacing:-0.6px;white-space:nowrap}
+  #ph .brand small{font-size:6.5px;letter-spacing:1.8px;margin-top:1px;white-space:nowrap}
+  #ph .location{grid-column:4 / 10;grid-row:1;min-width:0;width:100%;padding-left:6px;border-left:1px solid #9ec6ee33;overflow:hidden}
+  #ph #phZone{width:100%;max-width:100%;min-width:0;padding:4px 2px;font-size:11.5px;min-height:30px;text-overflow:ellipsis;overflow:hidden}
+  #ph #phInfo{grid-column:10 / 11;grid-row:1;width:100%;min-width:0;min-height:30px;padding:3px 0;border-radius:8px;justify-content:center}
+  #ph #phExit{grid-column:11 / 13;grid-row:1;display:inline-flex!important;width:100%;min-width:0;min-height:30px;padding:4px 3px;font-size:10.5px;border-radius:8px;justify-content:center;gap:3px;white-space:nowrap;overflow:hidden}
+  #ph #phExit span{display:inline!important;font-size:10.5px}
+  #ph #phExit svg{display:none!important}
   #ph .gap,#ph .divider,#ph #phSound,#ph #phFull{display:none!important}
-  #ph #phRace,#ph #phShow,#ph #phStudio{order:4;flex:1 1 0;min-width:0;min-height:30px;padding:5px 4px;font-size:11px;border-radius:9px;justify-content:center;text-align:center}
+  #ph #phRace{grid-column:1 / 5;grid-row:2}
+  #ph #phShow{grid-column:5 / 9;grid-row:2}
+  #ph #phStudio{grid-column:9 / 13;grid-row:2}
+  #ph #phRace,#ph #phShow,#ph #phStudio{width:100%;min-width:0;min-height:31px;padding:5px 4px;font-size:10.5px;border-radius:9px;justify-content:center;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;gap:4px}
+  #ph #phRace svg,#ph #phShow svg,#ph #phStudio svg{width:14px;height:14px;flex:none}
+  /* Racing (Pilot challenge) mode: sleek single row */
+  #ph.racing .location{grid-column:4 / 9;grid-row:1}
+  #ph.racing #phRace{grid-column:9 / 13;grid-row:1}
 
-  /* Status toast tucked neatly below the compact header */
-  #phFeed{top:calc(82px + env(safe-area-inset-top,0px));left:8px;right:8px;transform:none;width:auto;max-width:none;margin:0;padding:5px 10px;font-size:10.5px;line-height:1.25;white-space:normal;border-radius:10px;z-index:4}
+  /* Status toast tucked cleanly below the 2-row header */
+  #phFeed{top:calc(96px + env(safe-area-inset-top,0px));left:8px;right:8px;transform:none;width:auto;max-width:none;margin:0;padding:5px 10px;font-size:10.5px;line-height:1.25;white-space:normal;border-radius:10px;z-index:4}
+  #ph.racing #phFeed{top:calc(58px + env(safe-area-inset-top,0px))}
 
   /* Slim side tool rail */
   #phSide{right:6px;top:37%;transform:translateY(-50%);padding:3px;gap:2px;border-radius:11px;z-index:3}
