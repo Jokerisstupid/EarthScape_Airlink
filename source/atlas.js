@@ -108,7 +108,7 @@ function toggleSat(b,restore=true){
  }
  online=b;surfaceStyle();visibility('sentinel',b);$('sat').setAttribute('aria-pressed',b);blend();
  $('credit').innerHTML=originalCredit+(b?' · <a target="_blank" href="https://cloudless.eox.at/">EOxCloudless · EOX IT Services GmbH · modified Copernicus Sentinel 2024 · CC BY-NC-SA 4.0</a>':'');
- if(b)map.flyTo({...home,zoom:Math.max(1.25,home.zoom),pitch:0,bearing:0,duration:1600});
+ if(b)map.flyTo({center:map.getZoom()<8?site.xy:map.getCenter(),zoom:13.05,pitch:0,bearing:0,duration:1800});
  else {if(wasNight)toggleNight(true);if(restore&&satView)map.flyTo({...satView,duration:1400})}
  update()
 }
@@ -147,7 +147,7 @@ function setWeather(b,restore=false){
  if(b===weather)return;
  if(b){clearPick();for(const d of [day,25,26,27,28,29])imageFor('sample'+d,DATA.region[d]);closePlaces();halt();if(online)toggleSat(false,false);if(lab)setLab(false);rainView=pose();sample=[67.13,24.9113]}
  if(!b)rainPin?.remove();weather=b;pinHome.hidden=map.getZoom()>10||weather;stop();$('time').hidden=!b;$('weather').setAttribute('aria-pressed',b);setDay(day);
- if(b)$('region').click();else if(restore&&rainView)map.flyTo({...rainView,duration:1600});
+ if(b)$('world').click();else if(restore&&rainView)map.flyTo({...rainView,duration:1600});
  update()
 }
 for(let d=25;d<=29;d++){const b=document.createElement('button');b.id='day'+d;b.textContent=d;b.title=d+' August 2020';b.onclick=()=>{stop();setDay(d)};$('days').append(b)}
