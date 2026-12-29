@@ -108,7 +108,7 @@ function toggleSat(b,restore=true){
  }
  online=b;surfaceStyle();visibility('sentinel',b);$('sat').setAttribute('aria-pressed',b);blend();
  $('credit').innerHTML=originalCredit+(b?' · <a target="_blank" href="https://cloudless.eox.at/">EOxCloudless · EOX IT Services GmbH · modified Copernicus Sentinel 2024 · CC BY-NC-SA 4.0</a>':'');
- if(b)map.flyTo({center:map.getZoom()<8?site.xy:map.getCenter(),zoom:13.05,pitch:0,bearing:0,duration:1800});
+ if(b)map.flyTo({...home,zoom:Math.max(1.25,home.zoom),pitch:0,bearing:0,duration:1600});
  else {if(wasNight)toggleNight(true);if(restore&&satView)map.flyTo({...satView,duration:1400})}
  update()
 }
