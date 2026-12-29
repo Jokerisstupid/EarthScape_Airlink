@@ -91,58 +91,112 @@ header{top:14px;left:18px;right:18px;border-radius:18px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* Responsive layout adjustments across phones, tablets, and landscape viewports */
-html,body{width:100%;height:100%;overflow:hidden}
+html,body{width:100%;height:100%;overflow:hidden;-webkit-text-size-adjust:100%}
 @media(max-width:1024px){
   header{left:10px;right:10px}
   #shortcuts{max-width:calc(100% - 20px)}
-  #places,#lab{width:min(320px,calc(100vw - 76px))}
+  #places,#lab{width:min(320px,calc(100vw - 72px))}
   #time,#tourBar{max-width:calc(100vw - 24px)}
 }
 @media(max-width:760px){
-  header{top:calc(6px + env(safe-area-inset-top,0px));left:8px;right:8px;padding:6px;gap:5px;border-radius:14px}
-  #shortcuts{top:calc(98px + env(safe-area-inset-top,0px));left:8px;right:8px;max-width:none;padding-right:10px;-webkit-overflow-scrolling:touch}
-  #shortcuts button{flex:0 0 auto;white-space:nowrap}
-  #hero,#place,#place.photo,#roofInspect,#satbar{left:8px;right:8px;width:auto;max-width:none;bottom:calc(46px + env(safe-area-inset-bottom,0px));padding:13px 14px;border-radius:15px}
-  #hero .gostart{display:flex;flex-wrap:wrap;gap:6px}
-  #hero .gostart button{flex:1 1 130px;min-height:38px}
-  #time{left:8px;right:8px;transform:none;width:auto;max-width:none;bottom:calc(46px + env(safe-area-inset-bottom,0px));padding:12px;border-radius:15px;overflow:hidden}
-  #time .row{flex-wrap:wrap;gap:6px;margin-bottom:8px}
-  #time .row:last-of-type{margin-bottom:6px}
-  #time .row>div:first-child{min-width:140px}
-  #days{width:100%;order:3}
-  #time .legend{width:100%}
-  #time label{width:100%;display:flex;align-items:center;gap:10px}
-  #time label input[type=range]{flex:1;margin:0}
-  #tourBar{left:8px;right:8px;transform:none;width:auto;max-width:none;bottom:calc(46px + env(safe-area-inset-bottom,0px));padding:10px 12px 2px;border-radius:14px}
-  #tourBar .row{flex-wrap:wrap;gap:5px}
-  #tourText{min-width:100%;font-size:12px;margin-bottom:2px}
-  #places{left:8px;right:60px;top:calc(104px + env(safe-area-inset-top,0px));bottom:calc(46px + env(safe-area-inset-bottom,0px));width:auto;max-width:none;max-height:none;padding:12px}
-  #lab{left:8px;right:8px;top:auto;bottom:calc(46px + env(safe-area-inset-bottom,0px));width:auto;max-width:none;max-height:48dvh;padding:12px}
-  #performance{top:calc(102px + env(safe-area-inset-top,0px));right:8px;left:8px;width:auto;max-width:none;max-height:calc(100dvh - 156px)}
-  #zoom{right:8px;top:40%;transform:translateY(-50%);padding:4px;gap:2px}
-  #zoom button{width:34px;height:34px;font-size:18px}
-  #zoom #tilt,#zoom #orbit{font-size:11px}
-  #orbitBar{left:8px;right:8px;bottom:calc(46px + env(safe-area-inset-bottom,0px));justify-content:center;flex-wrap:wrap}
-  footer{padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px));font-size:9.5px;line-height:1.3;text-align:center;justify-content:center}
-  dialog{width:calc(100vw - 16px);max-width:none;max-height:86dvh;padding:16px;border-radius:14px}
-  /* Keep scale bar clear of mobile bottom cards */
-  body:has(#hero:not([hidden]),#place:not([hidden]),#roofInspect:not([hidden]),#time:not([hidden]),#tourBar:not([hidden]),#lab:not([hidden]),#places:not([hidden]),#satbar:not([hidden])) .maplibregl-ctrl-bottom-right{display:none!important}
-  .maplibregl-ctrl-bottom-right{bottom:calc(44px + env(safe-area-inset-bottom,0px))!important;right:8px!important}
-}
-@media(max-width:420px){
-  header nav button{font-size:10.5px;padding:6px 3px}
-  #hero h2{font-size:22px}
-  #hero button{font-size:11.5px;padding:7px 9px}
+  /* Sleek compact top bar */
+  header{top:calc(6px + env(safe-area-inset-top,0px));left:8px;right:8px;padding:5px 6px;gap:4px;border-radius:13px}
+  header #earth{padding:3px 5px}
+  header #earth svg{width:22px;height:22px}
+  header #search{height:31px;padding:5px 10px;font-size:12px;border-radius:9px}
+  header #tune,header #info{padding:5px 7px;min-height:31px;border-radius:9px}
+  header nav{gap:2px;margin-top:1px}
+  header nav button{font-size:10.5px;padding:5px 4px;border-radius:8px;min-height:28px}
+  #shortcuts{top:calc(78px + env(safe-area-inset-top,0px));left:8px;right:8px;max-width:none;gap:5px;padding-right:10px;-webkit-overflow-scrolling:touch}
+  #shortcuts button{flex:0 0 auto;white-space:nowrap;font-size:11px;padding:5px 10px;border-radius:20px}
+
+  /* Compact single-line footer so bottom cards sit cleanly above it */
+  footer{padding:4px 8px calc(4px + env(safe-area-inset-bottom,0px));font-size:8.5px;line-height:1.2;text-align:center;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  footer #credit{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;display:block}
+
+  /* Compact Hero card — keeps the 3D Earth globe front and center */
+  #hero{left:8px;right:8px;width:auto;max-width:none;bottom:calc(30px + env(safe-area-inset-bottom,0px));padding:10px 12px 9px;border-radius:14px}
+  #hero .topline{gap:6px;margin-bottom:2px}
+  #hero .tag{font-size:9.5px;letter-spacing:1.1px}
+  #ready{font-size:9.5px}
+  #hero h2{font-size:20px;letter-spacing:-0.8px;margin:2px 0 7px;gap:6px}
+  #hero h2 svg.prism{width:22px;height:22px}
+  #hero p{display:none!important}
+  #hero .gostart{display:flex;flex-wrap:nowrap;gap:6px;margin-bottom:4px}
+  #hero .gostart button{flex:1 1 0;min-width:0;min-height:34px;padding:6px 8px;font-size:12px;border-radius:10px}
+  #hero #go,#hero #watch{padding:4px 6px;font-size:11px;margin:0}
+
+  /* Compact bottom cards for Place, Roof Inspector, Satellite, Tour */
+  #place,#place.photo,#roofInspect,#satbar{left:8px;right:8px;width:auto;max-width:none;bottom:calc(30px + env(safe-area-inset-bottom,0px));padding:10px 12px;border-radius:14px}
   #place strong{font-size:16px}
-  #time h2{font-size:16px}
-  #days button{padding:5px 4px;font-size:11px}
+  #place #inspect,#place #heightInfo{font-size:11px;line-height:1.35;margin:3px 0}
+  #place .actions{margin-top:7px;padding-top:7px;gap:6px}
+  #place .actions button{padding:6px 10px;font-size:11.5px;border-radius:9px}
+  #roofInspect .summary6{padding:6px 10px;margin:7px 0}
+  #roofInspect strong{font-size:16px}
+  #roofInspect b{font-size:20px}
+  #satbar label{margin-top:6px;font-size:11px}
+
+  /* Compact Rainfall bar — fits cleanly inside viewport without clipping */
+  #time{left:8px;right:8px;transform:none;width:auto;max-width:none;bottom:calc(30px + env(safe-area-inset-bottom,0px));padding:9px 11px;border-radius:14px;overflow:hidden}
+  #time .row{flex-wrap:wrap;gap:5px;margin-bottom:6px}
+  #time .row:last-of-type{margin-bottom:3px}
+  #time .row>div:first-child{min-width:120px}
+  #time h2{font-size:16px;letter-spacing:-0.4px}
+  #time .tag{font-size:9px;letter-spacing:.7px}
+  #time button{padding:5px 8px;font-size:11px;border-radius:8px}
+  #days{width:100%;order:3;gap:3px}
+  #days button{padding:4px 3px;font-size:11px}
+  #time .legend{width:100%}
+  #time .legend small{font-size:10px;margin-top:2px}
+  #time label{width:100%;display:flex;align-items:center;gap:8px;font-size:11px}
+  #time label input[type=range]{flex:1;margin:0;height:12px}
+  #probe{font-size:11px;margin:2px 0 0}
+
+  /* Compact Tour bar */
+  #tourBar{left:8px;right:8px;transform:none;width:auto;max-width:none;bottom:calc(30px + env(safe-area-inset-bottom,0px));padding:8px 10px 2px;border-radius:13px}
+  #tourBar .row{flex-wrap:wrap;gap:4px}
+  #tourText{min-width:100%;font-size:11.5px;margin-bottom:2px}
+  #tourBar button{padding:5px 8px;font-size:11px}
+
+  /* Explore Karachi & Roof Lab as compact bottom sheets (top half of map stays visible!) */
+  #places{left:8px;right:8px;top:auto;bottom:calc(30px + env(safe-area-inset-bottom,0px));width:auto;max-width:none;max-height:42dvh;padding:10px 12px;border-radius:15px}
+  #places h2{font-size:17px}
+  #places p{font-size:11px;margin:3px 0 8px}
+  #places #tour{padding:7px 10px;font-size:12px}
+  #places #list{gap:2px;margin-top:8px}
+  #places #list button{padding:6px 8px;font-size:12px;gap:8px}
+  #lab{left:8px;right:8px;top:auto;bottom:calc(30px + env(safe-area-inset-bottom,0px));width:auto;max-width:none;max-height:38dvh;padding:9px 11px;border-radius:15px}
+  #lab h2{font-size:16px}
+  #lab p{font-size:11px;margin:3px 0}
+  #lab .slab{margin:6px 0;padding:6px 9px;border-radius:10px}
+  #lab .metric{font-size:21px}
+  #lab label,#lab .row{font-size:11.5px;margin-top:3px}
+  #lab button{padding:5px 7px;font-size:11px}
+  #lab input[type=range]{margin:2px 0;height:12px}
+  #performance{top:calc(82px + env(safe-area-inset-top,0px));right:8px;left:8px;width:auto;max-width:none;max-height:calc(100dvh - 122px);padding:12px}
+
+  /* Slimmer floating map control rail */
+  #zoom{right:6px;top:38%;transform:translateY(-50%);padding:3px;gap:2px;border-radius:12px}
+  #zoom button{width:32px;height:32px;font-size:17px;border-radius:9px}
+  #zoom #tilt,#zoom #orbit{font-size:10.5px}
+  #zoom #north svg{width:17px;height:17px}
+  #orbitBar{left:8px;right:8px;bottom:calc(30px + env(safe-area-inset-bottom,0px));justify-content:center;flex-wrap:wrap;padding:4px 6px}
+  #orbitBar button{padding:5px 8px;font-size:11.5px}
+  dialog{width:calc(100vw - 16px);max-width:none;max-height:86dvh;padding:14px;border-radius:14px}
+
+  /* Hide scale bar when mobile bottom card is open to avoid overlap */
+  body:has(#hero:not([hidden]),#place:not([hidden]),#roofInspect:not([hidden]),#time:not([hidden]),#tourBar:not([hidden]),#lab:not([hidden]),#places:not([hidden]),#satbar:not([hidden])) .maplibregl-ctrl-bottom-right{display:none!important}
+  .maplibregl-ctrl-bottom-right{bottom:calc(28px + env(safe-area-inset-bottom,0px))!important;right:8px!important}
+}
+@media(max-width:400px){
+  header nav button{font-size:10px;padding:4px 2px}
+  #hero h2{font-size:18px}
+  #hero .gostart button{font-size:11px;padding:5px 6px}
 }
 @media(max-height:560px) and (max-width:960px){
   header{top:4px;padding:4px 6px}
-  #shortcuts{top:86px}
-  #hero,#place,#roofInspect,#satbar{bottom:36px;max-height:58dvh;overflow-y:auto;padding:10px 12px}
-  #hero p{display:none}
-  #time{left:8px;right:8px;transform:none;width:auto;bottom:36px;max-height:58dvh;overflow-y:auto;padding:8px 10px}
-  #tourBar{bottom:36px;padding:6px 10px 0}
-  #zoom{top:48%;max-height:calc(100dvh - 135px);overflow-y:auto}
+  #shortcuts{top:72px}
+  #hero,#place,#roofInspect,#satbar,#time,#tourBar{bottom:26px;max-height:56dvh;overflow-y:auto;padding:8px 10px}
+  #zoom{top:48%;max-height:calc(100dvh - 110px);overflow-y:auto}
 }
