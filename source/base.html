@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>EarthScape · Photon Airlink</title><style>@@CSS@@</style></head>
+<body>
+<div id="map"></div>
+<header>
+<button id="earth" data-icon="globe" title="Return to Earth"><strong>EarthScape</strong></button>
+<div class="search"><input type="search" id="search" placeholder="Search Karachi, a city or coordinates" aria-label="Search places or coordinates" autocomplete="off"><kbd>/</kbd><div class="panel" hidden id="results"></div></div>
+<nav>
+<button id="inCity" class="main">Photon</button><button id="focus" data-icon="pin">Places</button>
+<button id="sat" data-icon="layers" aria-pressed="false">Satellite</button>
+<button id="night" data-icon="moon" aria-pressed="false">Night</button>
+<button id="weather" data-icon="rain" aria-pressed="false">Rainfall</button>
+<button id="measure" data-icon="roof" aria-pressed="false">Roof lab</button>
+</nav>
+<button id="tune" title="Graphics and performance" aria-label="Graphics and performance" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 17a10 10 0 1 1 18 0M12 14l5-6M5 14h1M7 9l1 1M12 6v1M18 14h1"/><circle cx="12" cy="15" r="1.7"/></svg><span id="modeName">Laptop</span></button>
+<button id="info"  title="Help and data sources" aria-label="Help and data sources">ⓘ</button>
+</header>
+<section id="performance" class="panel" hidden>
+<div class="row"><h2>Graphics</h2><button id="hidePerf" aria-label="Close graphics">×</button></div>
+<div class="modes"><button id="eco">Eco</button><button id="laptop">Laptop</button><button id="ultra">Detail</button></div>
+<p id="modeHelp"></p><div class="readings"><div><small>MAP CANVAS</small><b id="pixels"></b></div><div><small>ORBIT LIMIT</small><b id="cap"></b></div></div>
+<div class="diag"><span title="95th percentile time between distinct views in the last orbit test">Frame interval · p95</span><b id="timing">—</b></div><p id="sceneStats">Street detail at zoom 16+ in 3D</p>
+<button id="runTest" class="main">Test 3D orbit · 8 s</button><p id="testResult" aria-live="polite">Measures rendered frames at this location. From Earth, the test opens Commecs.</p>
+<button id="zen">Hide controls · H</button></section>
+<button id="restore" hidden>Show controls · H</button>
+<div id="shortcuts" aria-label="Featured places"></div>
+<div id="cityTools" class="panel" hidden>
+<button id="focal" title="Recenter the selected place" aria-label="Recenter the selected place"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.8"/><circle cx="12" cy="12" r="2"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></button>
+<button id="labels" title="Street labels · L" aria-label="Street labels" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9V5h18v4m-9-4v14m-5 0h10"/></svg></button>
+</div>
+<section id="orbitBar" class="panel" hidden>
+<button id="reverse" title="Reverse rotation" aria-label="Reverse rotation" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 10a8.4 8.4 0 1 1 1 7M4 4v6h6"/></svg></button>
+<button data-speed=".5" aria-pressed="false">½×</button><button data-speed="1" aria-pressed="true">1×</button><button data-speed="2" aria-pressed="false">2×</button>
+<button id="stopOrbit"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>Stop</button>
+</section>
+<aside id="places" hidden class="panel"><div class="row"><h2>Explore Karachi</h2><button id="closePlaces" aria-label="Close places">×</button></div>
+<p>Distances from Commecs in a straight line.</p><button id="tour" class="main" data-icon="play">Guided flight · 5 stops</button><div id="list"></div></aside>
+<div id="zoom" class="panel">
+<button id="north" title="Reset north" aria-label="Reset north" data-icon="north"></button>
+<button id="tilt" title="Switch between plan and perspective">3D</button>
+<button id="plus" title="Zoom in" aria-label="Zoom in">+</button>
+<button id="minus" title="Zoom out" aria-label="Zoom out">−</button>
+<button id="orbit" title="Orbit the current centre" aria-pressed="false">Orbit</button>
+<button id="fa" title="Illustrative details" data-icon="cube" aria-pressed="true" aria-label="Illustrative details"></button>
+<button id="full" title="Fullscreen" data-icon="full" aria-label="Fullscreen"></button>
+</div>
+<section id="hero" class="panel"><div class="topline"><span class="tag">KARACHI &nbsp; / &nbsp; PAKISTAN</span><small id="ready" role="status">Preparing city</small></div>
+<h2><svg class="prism" width="37" height="38" viewBox="0 0 40 40"><path fill="#77ffff" d="M2 35 20 3l4 7-14 25Z"/><path fill="#6b86ff" d="M26 13 38 35h-8l-8-14Z"/><path fill="#fff" d="m19 26 5 9H14Z"/></svg>Photon <em>Airlink</em></h2><p>Send a picture across the rooftops of Karachi. Cut the links. Fly a drone to finish the delivery.</p>
+<div class="gostart"><button id="pilot" class="main">Launch Photon <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12 21 3l-9 18-2-8Z M10 13 21 3"/></svg></button><button id="autoAir"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 20 12 7 20Z"/></svg> Showtime</button></div>
+<button id="go" data-icon="flight">Fly to Commecs</button><button id="watch" data-icon="play">Atlas tour</button></section>
+<section id="time" class="panel" hidden>
+<div class="row"><div><div class="tag">NASA IMERG &nbsp; / &nbsp; AUG 2020</div><h2 id="storm">27 August</h2></div><button id="region">Sindh</button><button id="world">World</button><button id="closeTime" aria-label="Close rainfall">×</button></div>
+<div class="row"><button class="main" id="play">Play</button><div id="days"></div></div>
+<div class="row"><div class="legend"><div></div><small><span>0.1</span><span>1</span><span>5</span><span>20+ mm/h</span></small></div><label>Opacity<input aria-label="Rain layer opacity" type="range" id="opacity" min="15" max="100" value="84"></label></div>
+<p id="probe" role="status"></p><p class="minor">Historical rate · Blue and purple indicate snow. Station totals are separate.</p>
+</section>
+<section id="lab" class="panel" hidden>
+<div class="row"><h2>Roof lab</h2><button id="collapse">Fold</button><button id="closeLab" aria-label="Close lab and return to map" title="Back to the previous view">×</button></div>
+<p id="guide"></p>
+<div class="row"><button id="draw">Trace roof</button><button id="undo">Undo</button><button id="finish">Finish</button><button id="clear">Clear</button></div>
+<div class="slab"><div class="tag" id="area">NO ROOF SELECTED</div><div class="metric" id="yield">—</div><div class="minor" id="origin">Potential runoff</div></div>
+<select aria-label="Rain scenario over 24 hours" id="station"></select>
+<div class="row"><label for="mm">Rain in 24 h</label><b id="depth"></b></div><input id="mm" type="range" min="0" max="300" value="168">
+<div class="row"><label for="ratio">Runoff coefficient</label><b id="coefficient"></b></div><input id="ratio" type="range" min="0" max="100" value="90">
+<div class="row"><label for="tank">Empty tank</label><b id="capacity"></b></div><input id="tank" type="range" min="0" max="500000" step="1000" value="10000">
+<div id="bar"><div></div></div>
+<div class="row"><span>Captured</span><b id="kept">—</b></div><div class="row"><span>Overflow</span><b id="spill">—</b></div>
+<div class="row"><button id="save">Save A</button><button id="download" data-icon="download">Export CSV</button></div><p id="compare" hidden></p>
+<details><summary>How it works</summary><p>Horizontal area × rain × coefficient gives litres of runoff. The tank starts empty. Adjust the assumed coefficient for losses. FFC station totals are scenarios, not a reading for this roof or a flood forecast.</p></details></section>
+<section id="place" class="panel" hidden>
+<div class="row"><div><div class="tag" id="placeType"></div><strong id="where"></strong></div><button id="closePlace" aria-label="Dismiss place">×</button></div>
+<button id="overview" aria-label="See the 2024 satellite view" title="Open the satellite layer" hidden><canvas id="preview" width="200" height="126"></canvas><span>Satellite · 2024</span></button>
+<p id="inspect"></p><p id="heightInfo"></p><div class="row actions"><button class="main" id="pick" data-icon="roof">Pick roof</button><button id="spin">Orbit</button><a id="check" target="_blank" rel="noopener">Maps ↗</a></div>
+</section>
+<section class="panel" id="roofInspect" hidden>
+<div class="row"><div class="tag">ROOF INSPECTOR</div><button id="dropRoof" aria-label="Close roof inspector">×</button></div>
+<div class="row roofMetrics"><div><small>Approx. footprint</small><strong id="outlineSize"></strong></div><div><small>3D height</small><strong id="roofHeight"></strong></div></div>
+<p id="footprintSource"></p>
+<div class="summary6"><small id="quickRain"></small><b id="quickYield"></b><small>Estimated runoff</small></div>
+<button class="main" id="useRoof" data-icon="roof">Open in Roof lab</button>
+</section>
+<section class="panel" id="tourBar" hidden><div class="row"><span id="tourText"></span><button id="pauseTour">Pause</button><button id="prevTour" title="Previous stop" aria-label="Previous stop">←</button><button id="nextTour">Next →</button><button id="endTour" aria-label="End guided flight">×</button></div><div id="progress"></div></section>
+<section id="satbar" hidden class="panel"><div class="row"><div><div class="tag">SENTINEL-2 &nbsp; / &nbsp; 2024</div><b id="satState"></b></div><button id="backSat">Return</button></div><label>Blend with streets<input id="blend" type="range" min="0" max="100" value="90"></label></section>
+<div id="notice" hidden role="status"></div>
+<footer id="status"><span id="network"></span><span id="credit"><a target="_blank" href="https://sites.research.google/open-buildings/">Google Open Buildings</a> · NASA · <a href="https://openfreemap.org/" target="_blank">OpenFreeMap</a> © OpenMapTiles · <a href="https://www.openstreetmap.org/copyright" target="_blank">© OpenStreetMap contributors</a> · GeoNames · Natural Earth <a class="textureCredit" target="_blank" href="https://cloudless.eox.at/">· EOxCloudless · EOX IT Services GmbH · modified Copernicus Sentinel 2024 · CC BY-NC-SA 4.0</a></span><span id="coords"></span></footer>
+<dialog id="about"><div class="row"><h2>EarthScape / 06</h2><button id="closeInfo">Close</button></div>
+<div class="tag">KARACHI ATLAS &nbsp; / &nbsp; FIELD GUIDE</div><p>Choose a location or try the five-stop tour. In 3D, click a visible roof to inspect its footprint. Open it in Roof lab to compare rain capture. Close the lab to return to the same camera. Use plan view to check the selected outline, especially near tall buildings.</p><button id="resetView" data-icon="flight" class="main">Return to Commecs</button><h3>Graphics and controls</h3><p>Use the gauge to select Eco, Laptop or Detail. The frame test rotates the camera for eight seconds after warm-up and measures browser map renders. H hides controls, L toggles labels, N switches lighting, O toggles orbit, and 1–5 open featured places. Press Escape to leave a tool.</p><p>Height summaries use modelled values from nearby Open Buildings outlines. Daytime shadows approximate a fixed sun angle. Lighting, vegetation and façade colours are visual aids.</p><h3>Explore</h3><p>Scroll to zoom. Drag to pan. Right-drag to rotate or tilt. Press / to search and Escape to close a tool. The cube switches decorative details. A saved 3D polygon may be trimmed to resolve overlaps. Open Buildings measurements use its original outline. OSM measurements in 3D use the displayed mesh. The guided flight can be interrupted at any time.</p>
+<h3>Map and data</h3><p>Commecs College, ST-9, Block 13. Approximate pin from Survey of Pakistan, Karachi East, entry 1966. <a href="https://commecscollege.edu.pk/contact-us/" target="_blank">Campus address ↗</a></p>
+<p>Google Open Buildings v3, tile 3eb, filtered and simplified. <a href="https://sites.research.google/gr/open-buildings/temporal/" target="_blank">Open Buildings Temporal v1</a> 2023 median height estimates for 20,861 outlines with sufficient presence scores. Other heights use cartographic or illustrative values. Both Google datasets used under CC BY 4.0. Flyover geometry follows mapped roads. Its deck height, pillars and lamps, along with windows, lights, trees and rooftop equipment, are illustrative. Some outlines may be missing, split or merged.</p>
+<p>Local streets and POIs from OpenFreeMap, OpenMapTiles and © OpenStreetMap contributors under ODbL. Global labels from Natural Earth and <a href="https://www.geonames.org/" target="_blank">GeoNames</a> cities15000, filtered, CC BY 4.0. Additional street tiles beyond saved areas require internet.</p>
+<p><a href="https://cloudless.eox.at/" target="_blank">EOxCloudless</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2024), selected tiles for noncommercial education under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a>. A regional mosaic, not a survey of individual roofs.</p>
+<p>NASA Blue Marble, August 2004, Reto Stöckli, NASA GSFC. NASA GIBS shaded relief and VIIRS City Lights 2012. The night street style is illustrative. <a href="https://worldview.earthdata.nasa.gov/?l=IMERG_Precipitation_Rate" target="_blank">NASA IMERG</a> historical daily rate imagery, 25–29 August 2020. Sample readouts use the colour legend of the regional image. No address-level weather measurements.</p>
+<p><a href="https://ffc.gov.pk/wp-content/uploads/2020/08/DFSR-28-08-2020.pdf#page=4" target="_blank">Federal Flood Commission, 28 Aug 2020, page 4</a> lists the 24-hour station totals used in Roof lab. This educational estimate omits routing, storage already in use and drainage conditions.</p>
+<details><summary>MapLibre GL JS, Earcut and Noto Sans licences</summary><pre>@@LICENSE@@</pre></details></dialog>
+@@EMS@@
+<script>@@LIB@@</script><script>const DATA=@@DATA@@;</script><script>@@MAIN@@</script></body></html>

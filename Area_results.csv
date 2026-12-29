@@ -1,0 +1,16 @@
+Area,Starting mast m,Path 1,Path 1 m,Path 2,Path 2 m,Air leg A m,Air leg D m,Lower D to 2 m paths,Survived single cuts
+Commecs College,14,A > B > C > D,507.4,A > F > E > D,555.1,183.2,170.8,0,8
+Jauhar Chowrangi,9,A > B > C > D,495.5,A > F > E > D,524.5,185.7,184.5,2,8
+Habib University,9,A > F > E > D,417.1,A > B > C > D,471.2,174.9,174.9,2,8
+Block 7,9,A > F > E > D,498.3,A > B > C > D,499.5,180.9,180.9,2,8
+Block 8,9,A > F > E > D,488.7,A > B > C > D,513.5,183.1,183.1,2,8
+Safari Park,9,A > F > E > D,501.3,A > B > C > D,684.9,212.4,212.7,1,8
+Millennium Mall,14,A > B > C > D,473.5,A > F > E > D,515.6,165.9,178.9,2,8
+Saddar,9,A > F > E > D,484.6,A > B > C > D,498.9,177.1,179.2,2,8
+Block 13,9,A > F > E > D,490.4,A > B > C > D,499.4,179.0,179.9,2,8
+Block 16,9,A > F > E > D,423.5,A > B > C > D,528.0,155.0,153.7,2,8
+Block 18,9,A > B > C > D,424.0,A > F > E > D,497.4,178.9,187.6,1,8
+Block 19,9,A > F > E > D,492.2,A > B > C > D,544.3,205.3,205.7,2,8
+Johar Complex,9,A > F > E > D,462.2,A > B > C > D,494.8,174.6,173.5,2,8
+Johar Mor,9,A > B > C > D,491.4,A > F > E > D,533.4,187.2,180.4,2,8
+Block 16 A,9,A > B > C > D,494.8,A > F > E > D,520.7,183.1,182.7,2,8

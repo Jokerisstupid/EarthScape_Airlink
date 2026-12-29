@@ -1,0 +1,109 @@
+#hero #pilot{width:100%;display:flex;margin-bottom:10px;font-size:15px}#pilot span{margin-left:auto}
+@media(max-width:1150px){header nav button{padding-inline:7px;font-size:12px}header nav button svg{display:none}header .search{min-width:80px}}
+@media(max-width:680px){header nav{overflow:auto;scrollbar-width:none}header nav button{font-size:11px;padding-inline:4px}}
+body.dispatch :is(header,#hero,#zoom,#shortcuts,#cityTools,#place,#places,#roofInspect,#orbitBar,#time,#satbar,#lab,.pinpoint,.jauh,.maplibregl-marker,.maplibregl-ctrl-bottom-right,#tourBar,#performance,#restore,#notice){display:none!important}
+body.dispatch #status{z-index:7}
+body{font-family:DM,"Segoe UI",sans-serif;--accent:#75ede5}
+header,#hero{background:linear-gradient(130deg,#0c1729fa,#08121ff2);border:1px solid #c1ebff35}
+#hero{width:408px;max-width:calc(100vw - 40px);padding:24px 23px 12px;border-radius:18px;box-shadow:0 10px 60px #0005}
+#hero h2{font:700 37px Space,sans-serif;letter-spacing:-2px;display:flex;gap:7px;align-items:center;margin:13px 0 7px}
+#hero em{font-style:normal;color:#81eef9}
+#hero p{font-size:15px;line-height:1.48;color:#d3dfef}
+#hero .tag{font-size:11px;color:#98eeff}
+#hero #go,#hero #watch{background:none;font-size:13px;color:#b1c7d8}
+#hero .gostart{display:flex;gap:8px;margin-bottom:6px}
+#hero #pilot{background:#7ef3f1;margin:0;flex:1;width:auto;gap:12px}
+#hero #autoAir{background:#203449;font-size:14px}
+#ph{position:absolute;inset:0;pointer-events:none;z-index:6;--a:#79f6f6;--r:#ff8983;--g:linear-gradient(124deg,#121e31f9,#061121fa);background:linear-gradient(#020a1de3,transparent 21%,transparent 68%,#010716eb);font-family:DM,"Segoe UI",sans-serif;--b:1px solid #bde8ff35;--gap:clamp(12px,1.4vw,26px);font-variant-numeric:tabular-nums}
+#phFX{position:absolute;inset:0;width:100%;height:100%}
+#ph button,#ph select,#ph dialog,#ph input{pointer-events:auto}
+#ph .phnav,#phSide,#phInspector,#phAir,#ph dialog,#ph .dock,#phAdvanced{pointer-events:auto;background:var(--g);border-radius:16px;border:var(--b);box-shadow:inset 0 1px #fff1,0 8px 25px #0004}
+#ph button,#ph select{font-size:14px;font-weight:700;min-height:39px;transition:background .18s,transform .18s,border-color .18s;color:#f2f5ff;line-height:1.15}
+#ph button:hover{background:#33455e;border-color:#fff2}
+#ph button:active{transform:scale(.96)}
+#ph button[aria-pressed=true]{background:#1b4756;color:#99fffa}
+#ph svg.ico,#hero svg.ico{width:19px;height:19px;stroke:currentColor;fill:none;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.8;flex:none}
+#ph button span:empty{display:none}
+.phnav,.brand,.location,.dock,#phActions,#phAdvanced,.brushes,.airtitle,#phColors{display:flex;align-items:center;gap:8px}
+#ph .phnav{position:absolute;top:16px;left:var(--gap);right:var(--gap);padding:9px 12px}
+#ph .brand{margin:0 11px 0 5px;gap:8px}
+#ph .brand strong{font:700 24px/1 Space;letter-spacing:-1.1px}
+#ph small{font:700 11px/1.25 Consolas,monospace;letter-spacing:1.4px;color:var(--a)}
+#ph .brand small{display:block;font-size:9px;letter-spacing:3.75px;margin-top:2px}
+#ph .location{gap:0;border-left:1px solid #9ec6ee43;padding-left:17px;color:#97c7ed}
+#ph #phZone{background:transparent;max-width:205px;cursor:pointer;padding-left:6px}
+#ph option{background:#0e1e36}
+#ph .gap{flex:1}
+.divider{background:#fff2;height:26px;width:1px;margin:0 4px}
+#ph #phStudio{background:#e6f7ff;color:#07132a}
+#ph .phnav button:not(#phStudio):not(#phShow),#phSide button{padding:9px 10px;background:transparent}
+#ph .phnav button:not(#phStudio):hover,#phSide button:hover{background:#ffffff17}
+#ph .phnav button[aria-pressed=true],#phSide button[aria-pressed=true],#ph.casting #phShow{color:var(--a);box-shadow:inset 0 0 0 1px #7de9fe42}
+#phSide{position:absolute;right:var(--gap);top:46%;transform:translateY(-50%);display:grid;padding:5px;gap:4px}
+#phSide button{min-width:42px;min-height:42px}
+#phSide svg.ico{width:22px;height:22px}
+#phFeed,#phPrompt{border:1px solid #a7d8ff38;border-radius:100px;background:#05101dec;color:#effbff;padding:8px 16px;text-align:center;margin:0 auto;max-width:83vw;width:max-content;font-size:13px;font-weight:bold;box-shadow:0 4px 12px #0003}
+#phFeed{position:absolute;left:50%;transform:translateX(-50%);top:87px;color:#befafc}
+#phFeed:empty{display:none}
+#phBottom{position:absolute;bottom:43px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px)}
+#phPrompt{margin-bottom:11px;color:#d8e4f9;border-color:#ffffff19}
+#ph .dock{padding:13px 15px;gap:16px;border-radius:20px}
+#ph #phThumb{padding:0;position:relative;border:1px solid #f1fbff36;overflow:hidden;background:#141f33}
+#phThumb canvas{width:116px;height:58px}
+#phThumb .ico{position:absolute;bottom:4px;right:5px;width:16px!important;height:16px!important}
+#phStatus{min-width:195px}
+#phStatus small{display:block;font-size:10px;letter-spacing:1px;color:var(--health)}
+#phStatus strong{display:block;font:700 20px/1.4 Space;letter-spacing:-.6px}
+#phLen{font-size:12px;line-height:1.3;color:#b9cce4}
+.load{background:#ffffff24;border-radius:5px;overflow:hidden;height:4px;margin-top:6px}
+#phBar{display:block;height:100%;width:0;background:var(--health);transition:width .13s}
+#phActions{border-left:1px solid #fff2;padding-left:16px;gap:7px}
+#phActions button{height:48px;border-radius:11px}
+#phActions #phBlack{background:#50222f;color:#ffb2ac;border-color:#f9797944}
+#phActions #phDeploy,#ph .main{background:var(--a);color:#031527}
+#phActions #phDeploy:hover,#ph .main:hover,#ph #phStudio:hover{background:white}
+#phActions #phBlack:hover{background:#733345}
+#ph #phAdvanced{padding:6px;justify-content:center;width:fit-content;margin:0 auto 10px}
+#phBottom:has(#phAdvanced:not([hidden])) #phPrompt{display:none}
+#phInspector,#phAir{position:absolute;right:var(--gap);top:93px;padding:16px;width:251px;max-height:calc(100vh - 278px);overflow:auto;z-index:2;scrollbar-width:thin}
+#ph:has(#phInspector:not([hidden])) #phSide,#ph:has(#phAir:not([hidden])) #phSide{left:var(--gap);right:auto}
+#ph h2{font:700 23px/1.2 Space;letter-spacing:-.9px;margin:7px 0}
+#ph label:not(.location){display:block;color:#d3e2ee;font-size:14px;margin:14px 0}
+#ph label b{float:right;color:#aafffe}
+#ph input[type=range]{display:block;margin:10px 0;width:100%}
+#phDetails,#phAir p,#phLegs{color:#b7cce4;font-size:13px;margin:8px 0 0}
+#phLegs{font:700 12px monospace}
+.phgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#ph .phgrid button,#phRecall{font-size:13px;padding:6px 8px}
+#phRemove,#phOff,#phRecall{color:var(--r)!important}
+.airtitle strong{font:700 19px Space;flex:1}
+#phClose,#phCancel,#phDismiss,#phShrink{float:right}
+#ph dialog{width:min(538px,93vw);max-height:87vh;padding:23px;overflow:auto;line-height:1.45;color:#d5e7f8}
+#ph dialog::backdrop{background:#010814ba}
+#ph a{color:var(--a)}
+#phInk,#phLarge{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair;background:#030d1c;border-radius:10px;outline:1px solid #689ec388}
+#phLarge{margin-top:34px;cursor:auto}
+#phDraw .phgrid{grid-template-columns:auto 90px;margin:14px 0}
+#phDraw input{min-width:0;background:#ffffff12;border:1px solid #fff2;border-radius:10px;padding:9px}
+.brushes{justify-content:space-between;margin-top:15px;flex-wrap:wrap}
+#phColors button{width:22px;height:22px;min-height:0;border-radius:50%;padding:0}
+#phColors button[aria-pressed=true]{outline:2px solid white;outline-offset:3px}
+#phFileNote{color:#ffbbb0}
+@media(min-width:1550px){#phActions button{padding:13px 18px;font-size:15px}#phStatus{min-width:214px}#ph .dock{padding:15px 19px}#ph .phnav{padding:11px 17px}#ph #phFeed{top:92px}}
+@media(max-width:1120px){#phActions button{padding:9px 10px;font-size:13px}#ph .dock{gap:11px}#phActions{padding-left:9px}#phThumb canvas{width:88px;height:44px}#ph #phThumb{display:none}}
+@media(max-width:940px){#ph .brand{margin:0}#ph .location{padding-left:6px}#ph .phnav{gap:3px}#phActions button{gap:4px}#phActions button:not(#phTools) svg{display:none}#ph #phExit span{display:none}#phStatus{min-width:164px}#phStatus strong{font-size:16px}}
+@media(max-width:760px){#ph .phnav{flex-wrap:wrap;justify-content:center;padding:5px;top:6px}#ph .phnav .brand strong{font-size:19px}#ph button,#ph select,#ph #phZone{font-size:12px;padding:6px;min-height:33px}#ph .brand svg,.divider,#phFull,#phSound{display:none}#ph .dock{flex-wrap:wrap;padding:8px;justify-content:center}#phActions{max-width:100%;overflow-x:auto;border:0;padding:0;gap:4px}#phActions button{height:35px;padding:6px}#phStatus{display:flex;align-items:center;gap:9px;flex-wrap:wrap}#phLen,.load,#phPrompt{display:none}#phAdvanced{overflow:auto;max-width:100%}#phFeed{top:106px;font-size:11px}#phBottom{bottom:37px}#phInspector,#phAir{top:119px;max-height:calc(100vh - 282px)}#hero .gostart{flex-wrap:wrap}}
+@media(max-height:680px){#phPrompt{display:none}#phBottom{bottom:32px}#ph .dock{padding:8px}#phInspector,#phAir{max-height:calc(100vh - 233px)}#phFeed{top:78px}#hero h2{font-size:26px}#hero button{font-size:11px}}
+
+#ph #phRace{color:#ffe3a4;background:#edbb5520;border-color:#efc06f44}
+#ph #phRace:hover{background:#f2c48038}
+#phField{position:absolute;inset:0;pointer-events:auto;cursor:crosshair;touch-action:none;outline:0}
+#phScore,#ph.racing :is(#phActions,#phSide,#phStudio,#phInfo,#phShow,#phAdvanced,#phAir,#phExit,#phInspector){display:none}
+#ph.racing #phScore{display:flex;align-items:center;gap:15px;border-left:1px solid #acd6ff33;padding-left:16px}
+#phScore div{font:12px DM,sans-serif;color:#bccee2;min-width:67px}
+#phScore b{display:block;font:700 17px Space,sans-serif;color:#fff}
+#ph.racing #phPrompt{border-color:#9efbff69;background:#051326fa;font-size:15px}
+#ph.racing #phThumb{pointer-events:none}
+@media(max-width:1090px){#ph .phnav button{padding-inline:7px}#ph .phnav button svg:has(+span:not(:empty)){display:none}#ph .phnav #phZone{max-width:165px}#ph .phnav button:not(#phStudio):not(#phShow){padding:7px}#ph .phnav button{font-size:13px}}
+@media(max-width:921px){#ph .phnav #phSound,#ph .phnav #phFull,#ph .phnav .brand>svg{display:none}#ph .phnav #phZone{max-width:128px}#ph.racing #phScore{gap:9px}#ph.racing #phScore div{min-width:56px}}
+@media(max-width:760px){#ph.racing #phPrompt{display:block;font-size:12px}#ph.racing #phScore{flex-wrap:wrap;justify-content:center;border:0;padding:0}#ph #phRace{font-size:11px}}

@@ -1,0 +1,75 @@
+PHOTON AIRLINK    /    EARTHSCAPE               ATTA MUHAMMAD
+Commecs College · Karachi                       Exhibition edition
+
+QUICK START
+
+Download EarthScape_Airlink.html. If you used the kit, extract it first.
+Open the HTML in desktop Chrome or Edge with hardware acceleration enabled.
+Use F11 or the full-screen button. The simulator runs locally without Wi-Fi.
+On integrated graphics start with Laptop. Try Atlas > Laptop > Eco if needed.
+No account, installation, server, camera or real drone is required.
+
+SHOWTIME    /    Jab log stall ki taraf aa rahe hon
+
+Globe se Showtime dabao. Commecs mein postcard bhejna, link cut hona,
+image rukna aur drone se delivery complete hona repeat hota rahega.
+Stop show dabao, phir kisi visitor ko mouse de do. Sound is optional.
+
+THE JUDGE DEMO    /    About a minute
+
+1   Launch Photon. Start at Commecs College. Select Create. Ask a judge
+    to type a name or draw a symbol. Select Send to rooftop.
+    "Sir, ab aap cyan ya orange beam mein se koi ek kaat dein."
+    Click a solid beam or Cut link. Two working paths become one.
+    Point to the change from 24 to 12 rows per simulated second.
+    The picture still moves. The failed link stays broken.
+
+2   Press Blackout while the picture is arriving. The receiver keeps the rows
+    it already has. Read that number out loud. Wait a second.
+    "Ab receiver ke dono raaste band hain. Aapka naam adhoora hai.
+    Kya mujhe poori tasveer dobara bhejni padegi?"
+    If you waited too long, press Repair, Send again, then Blackout partway.
+
+3   Launch drone. When it connects, notice the same row count increasing
+    again. Drag the drone out of range to stop the transfer once more.
+    Use Auto align to recover. Wait for VERIFIED. Click the floating image.
+    "Isne sirf baqi data bheja. Har received byte ko original se compare kiya."
+    Close. Recall the drone and use Repair before a new manual experiment.
+
+4   For a hands-on finish, select Pilot challenge. This starts a fresh
+    interrupted transfer of the current picture. Click in the striped overlap.
+    Keep correcting for drift with clicks, drags or WASD. The clock starts
+    on the first command. A clean finish and a fast time are different goals.
+    Retry or try the same challenge in Habib University or Jauhar Chowrangi.
+    Best times are per area for this tab. Free play goes back to the ground
+    layout, removes the drone and starts a fresh transfer.
+
+THE SCIENCE TRICK    /    Agar judge bolein yeh animation hai
+
+Reset area from the sliders button. At Commecs select D and lower the mast
+to 2 m. The estimated buildings block both beams. At 3 m, one path clears.
+At 5 m, both clear. The model recalculates each beam against rooftop geometry.
+Open Network tools > Test all to check each link separately on the starter
+network. Turn off the receiver itself and demonstrate why a drone cannot
+restore an unpowered endpoint.
+
+FREE PLAY
+
+Click a beam to cut or restore it. Choose a tower to alter height, connect it,
+switch its power, or select a different endpoint. Pick a non-endpoint first.
+The sliders button opens Add relay, Test all, Undo and Reset area.
+Undo handles ground edits. Repair restores cut links and power. It cannot
+remove an obstruction. Reset area restores the preset and removes the drone.
+Changing area stores the ground layout for this visit. Returning to Atlas
+clears the picture and session edits. Refresh the page for a clean start.
+
+F frames the mesh. O orbits. Space cuts a route. R repairs in free play.
+Right-drag tilts the view. The plane icon follows the shortest rooftop path.
+Use the sound icon for effects. Click the receiver to inspect the byte count.
+The drone can also run alongside intact ground links for a third path.
+If WASD is inactive after changing a slider, click the map, then try again.
+
+Be precise with the claim. This is a simulated network running on one laptop
+over a 3D map of Karachi. The picture really is split and reassembled locally.
+The optical equipment, flight, signal rate and placement are simulated.
+See QA.md for evidence, data sources, limits and rebuild steps.
